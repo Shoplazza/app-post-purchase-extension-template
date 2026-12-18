@@ -1,0 +1,14 @@
+{
+  "name": "post-purchase-extension",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "dependencies": {
+    "shoplazza-extension-ui": "1.0.0"
+  },
+  "devDependencies": {},
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
