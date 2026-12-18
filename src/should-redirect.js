@@ -6,7 +6,7 @@
 // input: { shop: { id, domain }, settings: { store: {} }, order: { id, orderNo, currencyCode, total, subTotal, lineItems },
 //          changeset: { inputToken, addonId } }
 
-// Your app server's offer endpoint (see offer-server/). Replace before you deploy.
+// Your app server's offer endpoint (see "Offer endpoint" in README.md). Replace before you deploy.
 const OFFER_URL = 'https://your-app.example.com/api/post-purchase/offer';
 const CALCULATE_PATH = '/api/checkout/v2/addon/changeset/calculate';
 

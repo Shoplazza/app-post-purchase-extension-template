@@ -35,22 +35,16 @@ Input:
 
 The template does two calls:
 
-1. Your app server's offer endpoint, with `inputToken` as the bearer token. It returns a signed `changesetToken` for the product to offer (see `offer-server/`).
+1. Your app server's offer endpoint, with `inputToken` as the bearer token. It returns a signed `changesetToken` for the product to offer (see [Offer endpoint](#offer-endpoint)).
 2. The store's `POST https://{shop.domain}/api/checkout/v2/addon/changeset/calculate`, with the same bearer token and `{ order_id, activity_type: "post_purchase", changeset_token, stage: "render" }`. It returns what the buyer would pay: `price`, `offer_price`, `discount`, `tax`, `shipping`, `total`, the `variant`, and `status` / `show`. Show the page only when `status` is `processed` and `show` is `true`.
 
 Return `{ redirect: true, changeset: { token, total }, data }` to show the page. `token` and `total` are required; use the `total` from calculate, because it is checked again when the buyer pays and a different amount fails with `price_changed`. Returning `redirect: false`, throwing, running longer than 3.5 seconds (including both calls) or returning another shape skips the page and the buyer goes straight to the thank-you page.
 
 `data` is up to 256KB and is handed to the page unchanged. The page runs in the buyer's browser, so never put secrets in it. The platform also passes `changeset.total` to the page as `postPurchase.total`.
 
-## Offer endpoint (`offer-server/`)
+## Offer endpoint
 
-`offer-server/server.js` is an example for your app server (Node.js 18+, no dependencies):
-
-```bash
-SHOPLAZZA_CLIENT_ID=<client id> SHOPLAZZA_CLIENT_SECRET=<client secret> OFFER_VARIANT_ID=<variant to offer> node offer-server/server.js
-```
-
-Deploy it at a public HTTPS address and put that address in `OFFER_URL` in `src/should-redirect.js`. Keep the client secret on your server only.
+Build this endpoint on your app server, at a public HTTPS address, and put that address in `OFFER_URL` in `src/should-redirect.js`. It checks `inputToken`, picks the product to offer and returns a signed `changesetToken`. Keep the client secret on your server only.
 
 Both tokens are HS256 JWTs signed with your app's client secret:
 
