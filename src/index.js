@@ -1,12 +1,8 @@
 import { extend } from 'shoplazza-extension-ui';
-import index from './index.html';
+import App from './App.jsx';
 
-function App() {
-  return index;
-}
-
-// A full-page extension: it replaces the post-purchase page content.
+// A full-page extension: the post-purchase page renders App in place of its own content.
 extend({
   extensionPoint: 'Checkout::Page::Render',
-  component: App()
+  component: App
 });

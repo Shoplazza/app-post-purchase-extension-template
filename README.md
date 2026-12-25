@@ -13,7 +13,7 @@ An app can have one post-purchase extension. It has two entries, built and deplo
 | Entry | What it does |
 |---|---|
 | `src/should-redirect.js` | Runs on the platform after payment and decides whether to show the page |
-| `src/index.js` | The page the buyer sees |
+| `src/index.js` | Registers the page the buyer sees, `src/App.jsx` |
 
 The extension id is written back to `shoplazza.extension.toml` after the first `app dev` / `app deploy`. Keep it, and don't rename the entries or the `shouldRedirect` export: the CLI looks for them.
 
@@ -62,7 +62,9 @@ The template picks the offer from the constants at the top of `src/should-redire
 
 ## The page
 
-`src/script.html` reads the offer and buys it:
+`src/App.jsx` is a React component that reads the offer and buys it. The post-purchase page provides React as `window.React` and renders the component itself, so don't install or import the `react` package. Write styles in the component, as the template does with a `<style>` element: a separate CSS file isn't deployed.
+
+It uses these APIs, all on `window.CheckoutAPI`:
 
 | API | Use |
 |---|---|
@@ -80,7 +82,7 @@ Both tokens are HS256 JWTs signed with your app's client secret:
 
 | Token | Signed by | Claims |
 |---|---|---|
-| `input_token` | the platform | `iss` = `pikachu`, `aud` = your client id, `typ` = `input`, `store_id`, `order_id`, `addon_id`, `line_items`, `currency`, `country_code`, `locale`, `iat`, `exp` |
+| `input_token` | the platform | `iss` (a fixed platform value), `aud` = your client id, `typ` = `input`, `store_id`, `order_id`, `addon_id`, `line_items`, `currency`, `country_code`, `locale`, `iat`, `exp` |
 | `changeset_token` | your app server | `iss` = your client id, `sub` = the order id, `jti`, `iat` (not before the order was paid), `exp`, `changes` |
 
 In the token, `changes` uses snake_case: `{ "type": "add_variant", "variant_id": "...", "quantity": 1, "discount": { "value_type": "percentage", "value": "10", "title": "10% off" } }`.
